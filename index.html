@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHI-Lab Aerospace — Project Homecoming | Reusable Orbital Launch &amp; Mechazilla Catch Suite</title>
+  <meta name="description" content="PHI-Lab Aerospace Project Homecoming: Nigeria reusable launch vehicle, Mechazilla chopstick catch, bundled CAD/CFD studio, SHM/AVHMS testbench, and NASA cFS SIL/PIL/HIL desktop engineering suite." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050a14'/%3E%3Cpath d='M16 4 L21 15 L21 24 L11 24 L11 15 Z' fill='%2322d3ee'/%3E%3Cpath d='M13 24 L16 29 L19 24 Z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #040812;
+      --bg-alt: #081020;
+      --card: rgba(11, 20, 38, 0.82);
+      --border: rgba(56, 102, 168, 0.34);
+      --text: #eef4ff;
+      --muted: #93a9cb;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --violet: #a78bfa;
+      --red: #f87171;
+      --ng-green: #008751;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0d1d3a 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .mono { font-family: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(4, 8, 18, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1240px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.02em; font-size: 16px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--ng-green), #0ea5e9);
+      display: grid; place-items: center; font-weight: 900; font-size: 15px; color: #fff;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+    }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+      border: 1px solid var(--border); background: rgba(15, 29, 56, 0.85); color: #fff;
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 8px 26px rgba(34, 211, 238, 0.22); }
+    .btn.primary {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      border-color: rgba(125, 211, 252, 0.55);
+      box-shadow: 0 8px 28px rgba(37, 99, 235, 0.38);
+    }
+    .btn.amber {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex; align-items: center;
+      padding: 72px 24px 64px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: linear-gradient(90deg, rgba(4, 8, 18, 0.94) 0%, rgba(4, 8, 18, 0.72) 48%, rgba(4, 8, 18, 0.28) 100%),
+                        linear-gradient(180deg, rgba(4, 8, 18, 0.35) 0%, rgba(4, 8, 18, 0.96) 100%),
+                        url("assets/showcase_tower_catch.jpg");
+      background-size: cover; background-position: center;
+      transition: background-image 0.7s ease-in-out;
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1240px; width: 100%; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 38px; align-items: center;
+    }
+    @media (max-width: 920px) { .hero-inner { grid-template-columns: 1fr; } }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(0, 135, 81, 0.18); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--green);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 4.8vw, 58px); line-height: 1.07; font-weight: 900; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #22d3ee, #34d399, #fbbf24);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead { font-size: 16.5px; color: #c7d7f0; max-width: 620px; margin-bottom: 28px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    @media (max-width: 640px) { .hero-stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat-pill {
+      padding: 12px 14px; border-radius: 12px;
+      background: rgba(8, 17, 34, 0.78); border: 1px solid var(--border);
+    }
+    .stat-pill .v { font-size: 20px; font-weight: 800; color: var(--cyan); }
+    .stat-pill .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Live Hero Preview Frame */
+    .hero-showcase-card {
+      background: rgba(8, 16, 32, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .hero-showcase-card img { width: 100%; height: 270px; object-fit: cover; display: block; }
+    .hero-showcase-meta { padding: 16px 18px; }
+    .thumb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .thumb-btn {
+      border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer;
+      background: #071022; padding: 0; opacity: 0.72; transition: all 0.16s ease;
+    }
+    .thumb-btn.active, .thumb-btn:hover { opacity: 1; border-color: var(--cyan); }
+    .thumb-btn img { width: 100%; height: 54px; object-fit: cover; display: block; }
+
+    /* Sections */
+    section.block { max-width: 1240px; margin: 0 auto; padding: 68px 24px; }
+    .sec-hdr { margin-bottom: 34px; }
+    .sec-hdr .tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+    .sec-hdr h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 900; margin-bottom: 8px; }
+    .sec-hdr p { color: var(--muted); max-width: 720px; font-size: 15px; }
+
+    /* Gallery Flush */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 900px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .gal-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px; overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease; cursor: pointer;
+    }
+    .gal-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .gal-card img { width: 100%; height: 225px; object-fit: cover; display: block; }
+    .gal-body { padding: 18px; }
+    .gal-body h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; }
+    .gal-body p { font-size: 13.5px; color: var(--muted); }
+
+    /* Features Grid */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 960px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .feat-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px;
+      background: rgba(34, 211, 238, 0.14); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .feat-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+    .feat-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Fleet Table */
+    .fleet-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 1060px) { .fleet-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .fleet-grid { grid-template-columns: 1fr; } }
+    .fleet-card {
+      background: linear-gradient(180deg, rgba(14, 28, 55, 0.85), rgba(7, 13, 27, 0.95));
+      border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .fleet-card .h { font-size: 26px; font-weight: 900; color: var(--amber); line-height: 1.1; }
+    .fleet-card .name { font-size: 14.5px; font-weight: 800; margin: 6px 0 4px; color: #fff; }
+    .fleet-card .spec { font-size: 12px; color: var(--muted); }
+
+    /* Download Box (PIN-Locked .exe Portal) */
+    .dl-panel {
+      background: linear-gradient(135deg, rgba(12, 26, 52, 0.94), rgba(6, 13, 28, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 18px; padding: 34px;
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 30px; align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    @media (max-width: 880px) { .dl-panel { grid-template-columns: 1fr; } }
+    .pin-warning {
+      background: rgba(248, 113, 113, 0.11);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 12px; padding: 16px; margin-top: 16px;
+      font-size: 13px; color: #fecaca;
+    }
+    .pin-box {
+      background: #060d1c; border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .pin-box ul { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13px; color: #cbd5e1; margin: 14px 0 18px; }
+    .pin-box li::before { content: "▸ "; color: var(--cyan); font-weight: 900; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(2, 6, 15, 0.94); backdrop-filter: blur(10px);
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 1080px; width: 100%; text-align: center; }
+    .lightbox-inner img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 12px; border: 1px solid var(--border); }
+    .lightbox-cap { margin-top: 12px; font-size: 14px; color: #cbd5e1; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 24px; text-align: center; font-size: 13px; color: var(--muted);
+      background: rgba(4, 8, 18, 0.92);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-mark">&Phi;</div>
+        <span>PHI-Lab Aerospace <span style="color:var(--cyan);font-weight:600;">/ Project Homecoming</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#gallery">Simulation Renders</a>
+        <a href="#architecture">Engineering Stack</a>
+        <a href="#fleet">5-Vehicle Fleet</a>
+        <a href="#download" class="btn primary" style="padding:8px 15px;font-size:12.5px;">Download Desktop .exe</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Nigeria Coastal Launch Complex &bull; 4.55&deg;N, 7.15&deg;E &bull; TRL 4&ndash;5 Engineering Suite</div>
+        <h1>Reusable Orbital Flight &amp; <span>Mechazilla Catch</span> Simulation Platform</h1>
+        <p class="lead">
+          Project Homecoming is PHI-Lab Aerospace&rsquo;s proprietary offline desktop aerospace simulation, CAD/CFD design,
+          component health monitoring (SHM / PdM / AVHMS / HUMS), and NASA cFS avionics verification platform&mdash;built to take
+          reusable launch vehicles from parametric design straight to physical flight hardware.
+        </p>
+        <div class="hero-ctas">
+          <a href="#download" class="btn primary">&#11015; Download Windows Suite (.exe)</a>
+          <a href="#gallery" class="btn">&#128247; Inspect Simulation Renders</a>
+          <a href="https://github.com/PHI-Lab-Aerospace/Project-Homecoming" target="_blank" rel="noopener" class="btn">Authorized Org Repository</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-pill"><div class="v mono">5</div><div class="k">Reusable Vehicle Classes</div></div>
+          <div class="stat-pill"><div class="v mono">M 0.1&ndash;5.0</div><div class="k">Parametric CAD &amp; CFD</div></div>
+          <div class="stat-pill"><div class="v mono">4 Ports</div><div class="k">CCSDS / UDP / TCP / WS</div></div>
+          <div class="stat-pill"><div class="v mono">SIL&rarr;HIL</div><div class="k">NASA cFS 3-Gate Pads</div></div>
+        </div>
+      </div>
+
+      <div class="hero-showcase-card">
+        <img id="heroPreviewImg" src="assets/showcase_tower_catch.jpg" alt="PHI-Lab Mechazilla Chopstick Booster Catch at Nigeria Launch Complex" />
+        <div class="hero-showcase-meta">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong id="heroPreviewTitle" style="font-size:14.5px;">Automatic T-10 Launch &amp; C-10 Chopstick Catch</strong>
+            <span class="mono" style="font-size:11px;color:var(--green);">LIVE 6-DOF PLANT</span>
+          </div>
+          <p id="heroPreviewDesc" style="font-size:12.5px;color:var(--muted);margin-top:4px;">
+            Mechazilla twin arms hold the stainless booster at T-10, release on ignition deluge, and close automatically on terminal return.
+          </p>
+          <div class="thumb-row">
+            <button class="thumb-btn active" data-idx="0" aria-label="Tower Catch Render"><img src="assets/showcase_tower_catch.jpg" alt="Tower Catch" /></button>
+            <button class="thumb-btn" data-idx="1" aria-label="Orbital Staging Render"><img src="assets/showcase_earth_orbit.jpg" alt="Earth Orbit" /></button>
+            <button class="thumb-btn" data-idx="2" aria-label="CAD and CFD Render"><img src="assets/showcase_cad_cfd_studio.jpg" alt="CAD CFD" /></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMULATION IMAGE FLUSH GALLERY -->
+  <section class="block" id="gallery">
+    <div class="sec-hdr">
+      <div class="tag">Visual Showcase</div>
+      <h2>Simulation Flushes &amp; Engineering Views</h2>
+      <p>Click any render to inspect full resolution. Real-time 3D PBR spacecraft assemblies, CesiumJS WGS-84 satellite Earth, and Mach 0.1&ndash;5.0 aerodynamic shockwave analysis run offline inside the PIN-locked desktop application.</p>
+    </div>
+    <div class="gallery-grid">
+      <article class="gal-card" data-full="assets/showcase_tower_catch.jpg" data-cap="Nigeria Coastal Launch Pad (4.55°N, 7.15°E) — Mechazilla Chopstick Booster Catch with Shock-Diamond Methalox Plume">
+        <img src="assets/showcase_tower_catch.jpg" alt="Mechazilla Chopstick Booster Catch" />
+        <div class="gal-body">
+          <h3>Coastal Mechazilla Tower &amp; Chopsticks</h3>
+          <p>Automated T-10 hold-down release, deluge ignition, boostback flip, and C-10 hydraulic chopstick pin engagement with Kelvin-Voigt contact loads.</p>
+        </div>
+      </article>
+      <article class="gal-card" data-full="assets/showcase_earth_orbit.jpg" data-cap="3D WGS-84 Earth View — Two-Stage Reusable Launch & Orbital Ascent Corridor over West Africa">
+        <img src="assets/showcase_earth_orbit.jpg" alt="3D Earth Orbital Ascent over West Africa" />
+        <div class="gal-body">
+          <h3>3D Earth Globe &amp; Orbital Staging</h3>
+          <p>CesiumJS WGS-84 satellite Earth from the 42 m coastal tower to 200 km orbital staging with live Gulf of Guinea offshore safety corridors.</p>
+        </div>
+      </article>
+      <article class="gal-card" data-full="assets/showcase_cad_cfd_studio.jpg" data-cap="Integrated Parametric CAD & Mach 0.1-5.0 CFD Studio — OpenVSP, FreeCAD, Blender & Stanford SU2 Integration">
+        <img src="assets/showcase_cad_cfd_studio.jpg" alt="Parametric CAD and Supersonic CFD Studio" />
+        <div class="gal-body">
+          <h3>Ground-Up CAD &amp; Supersonic CFD Studio</h3>
+          <p>Text-to-CAD and parametric sliders generate watertight .GLB/.STL + OpenVSP/FreeCAD/Blender/SU2 scripts and hot-reload Mach 0.1&ndash;5.0 aero tables.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6-PILLAR ARCHITECTURE -->
+  <section class="block" id="architecture" style="padding-top:20px;">
+    <div class="sec-hdr">
+      <div class="tag">Battle-Ready Simulation Framework</div>
+      <h2>Not a Game &mdash; Full Hardware-Directed Engineering Stack</h2>
+      <p>Every subsystem mirrors physical launch-vehicle interfaces so engineers validate combustion chambers, structural loads, avionics buses, and AI controllers before cutting metal.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <span class="feat-badge">FlightGear-Style Bus</span>
+        <h3>4-Port Live Telemetry &amp; Property Tree</h3>
+        <p>Streams CCSDS packets (UDP 5500), JSON state frames (UDP 5501), hierarchical Property Tree commands (TCP 5502), and real-time WebSocket taps (WS 8765) for external Python or digital-twin listeners.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-badge">SHM &bull; PdM &bull; AVHMS &bull; HUMS</span>
+        <h3>Component &amp; Combustion Testbench</h3>
+        <p>Configure chamber pressure (Pc), O/F mixture ratio, 20&ndash;110% throttle power levels, virtual strain gauges (SG-1..SG-4), turbopump cavitation, and inject mid-flight faults with automated FDIR.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-badge">CSV &rarr; Neural Net &rarr; Auth Gate</span>
+        <h3>Human-in-the-Loop PPO Authorization</h3>
+        <p>Log 38 telemetry channels directly to local .CSV files, train SHM/PdM neural anomaly &amp; RUL models, verify PPO residual candidates in Shadow Mode, and require cryptographic Lead-GNC sign-off.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-badge">OpenVSP &bull; FreeCAD &bull; Blender &bull; SU2</span>
+        <h3>Bundled Open-Source CAD &amp; CFD</h3>
+        <p>Design spacecraft parts from the ground up with parametric sliders or Text-to-CAD prompts, solve Mach 0.1&ndash;5.0 drag polars &amp; reentry heating, and export ISO STEP / SU2 RANS configs.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-badge">NASA cFS &bull; NOS3 &bull; NPR 7150.2</span>
+        <h3>3-Gate Avionics Pads (SIL &rarr; PIL &rarr; HIL)</h3>
+        <p>Progressive flight-computer qualification across Software-in-the-Loop (cFS C99 + NOS3), Processor-in-the-Loop (STM32H7/Hercules/Zynq WCET &amp; zero-malloc), and FlatSat HIL 28V valve interlocks.</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-badge">Multi-Monitor Ops</span>
+        <h3>Dual-Screen Mission Control &amp; Manual Flight</h3>
+        <p>Pop out the LEO/SSO/GTO Orbital Mission Configurator onto a second monitor while flying Autonomous SCvx/PPO GNC, Fly-By-Wire Stability Assist, or Direct Manual TVC &amp; Chopstick control.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-VEHICLE FLEET -->
+  <section class="block" id="fleet" style="padding-top:20px;">
+    <div class="sec-hdr">
+      <div class="tag">Multi-Vehicle Hangar</div>
+      <h2>Five Configurable Spacecraft &amp; Launch Architectures</h2>
+      <p>Switch instantly between PHI-Lab&rsquo;s native Homecoming reusable booster/ship stack and benchmark 1-engine, 9-engine, 27-engine triple-core, and 33-engine super-heavy configurations.</p>
+    </div>
+    <div class="fleet-grid">
+      <div class="fleet-card">
+        <div class="h mono">27 m</div>
+        <div class="name">Homecoming-V1</div>
+        <div class="spec">7&times; Zuma-60SL Methalox &bull; Dual-Stage Reusable &bull; Mechazilla Catch</div>
+      </div>
+      <div class="fleet-card">
+        <div class="h mono">21 m</div>
+        <div class="name">HC-Light SmallSat</div>
+        <div class="spec">1&times; Kerolox Booster &bull; Rapid Coastal Orbital Demonstrator</div>
+      </div>
+      <div class="fleet-card">
+        <div class="h mono">70 m</div>
+        <div class="name">HC-9 Medium Lift</div>
+        <div class="spec">9&times; Cluster Booster &bull; Autonomous RTLS Propulsive Landing</div>
+      </div>
+      <div class="fleet-card">
+        <div class="h mono">70 m</div>
+        <div class="name">HC-Heavy Triple-Core</div>
+        <div class="spec">27&times; Engine Triple-Core &bull; Synchronized Side-Booster Return</div>
+      </div>
+      <div class="fleet-card">
+        <div class="h mono">121 m</div>
+        <div class="name">HC-Starship Full Stack</div>
+        <div class="spec">33&times; Super-Heavy Booster + Reusable Ship &bull; Dual Tower Catch</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIN-PROTECTED WINDOWS .EXE DOWNLOAD PORTAL -->
+  <section class="block" id="download">
+    <div class="dl-panel">
+      <div>
+        <div class="eyebrow" style="background:rgba(251,191,36,0.14);border-color:rgba(251,191,36,0.45);color:var(--amber);">Proprietary Offline Windows Desktop Installer</div>
+        <h2 style="font-size:clamp(26px,3.2vw,36px);font-weight:900;margin-bottom:10px;">Download Project Homecoming Suite (<span class="mono">.exe</span>)</h2>
+        <p style="color:#cbd5e1;font-size:14.5px;">
+          Compiled natively via GitHub Actions (Tauri v2 + native Python/C++17/C99 physics &amp; telemetry sidecar) for offline high-FPS mission control, multi-monitor setups, local <code>.csv</code> logging, and HIL flat-sat integration.
+        </p>
+        <div class="pin-warning">
+          <strong>&#128274; MANDATORY WORKSTATION ACCESS PIN ENFORCED ON LAUNCH:</strong><br/>
+          This installer is strictly restricted to authorized <strong>PHI-Lab Aerospace</strong> personnel. Without the valid internal Access PIN, all 3D CAD meshes, propulsion testbenches, CFD solvers, telemetry streams, and GNC controls remain hard-locked (HTTP 401/403). <em>Unauthorized downloads cannot open or inspect proprietary data.</em>
+        </div>
+      </div>
+
+      <div class="pin-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:15px;">Windows x64 Desktop Package</strong>
+          <span class="mono" style="font-size:11px;color:var(--amber);border:1px solid rgba(251,191,36,0.4);padding:2px 8px;border-radius:6px;">PIN-LOCKED</span>
+        </div>
+        <ul>
+          <li>Tauri v2 Windows Installer (<code>.exe</code> / <code>.msi</code>) + Sidecar Backend</li>
+          <li>Offline Loopback-Only Server (<code>127.0.0.1</code>) &mdash; Zero Cloud Data Leak</li>
+          <li>Portable <code>tools/</code> Hooks for OpenVSP, FreeCAD, Blender &amp; SU2</li>
+          <li>Includes 4-Port Telemetry Bus (UDP 5500/5501, TCP 5502, WS 8765)</li>
+        </ul>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a class="btn amber" href="https://github.com/PHI-Lab-Aerospace/Project-Homecoming/actions/workflows/build-desktop-exe.yml" target="_blank" rel="noopener">
+            &#11015; Download Latest .exe Build (Org Actions)
+          </a>
+          <a class="btn" href="https://github.com/PHI-Lab-Aerospace/Project-Homecoming/releases" target="_blank" rel="noopener">
+            &#128230; Tagged Releases &amp; Checksums (Authorized)
+          </a>
+        </div>
+        <div class="mono" style="font-size:11px;color:var(--muted);margin-top:12px;text-align:center;">
+          Requires PHI-Lab-Aerospace Org Authorization + Internal Access PIN
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="Expanded Simulation Render" />
+      <div class="lightbox-cap" id="lbCap"></div>
+      <div style="margin-top:14px;"><button class="btn" id="lbClose">Close Preview</button></div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>PHI-Lab Aerospace &mdash; Project Homecoming</strong> &bull; Reusable Launch Vehicle &amp; Mechazilla Catch Engineering Program (Nigeria)</p>
+    <p style="margin-top:6px;font-size:12px;">Public Showcase Portal only. Proprietary CAD assets, combustion models, telemetry logs, and flight-control source remain strictly protected inside the private organization workspace and PIN-locked desktop suite.</p>
+  </footer>
+
+  <script>
+    const slides = [
+      {
+        img: "assets/showcase_tower_catch.jpg",
+        title: "Automatic T-10 Launch & C-10 Chopstick Catch",
+        desc: "Mechazilla twin arms hold the stainless booster at T-10, release on ignition deluge, and close automatically on terminal return."
+      },
+      {
+        img: "assets/showcase_earth_orbit.jpg",
+        title: "3D WGS-84 Satellite Earth & Orbital Staging",
+        desc: "Real-time ascent over Nigeria's Gulf of Guinea launch corridor with stage separation and autonomous return-to-launch-site trajectories."
+      },
+      {
+        img: "assets/showcase_cad_cfd_studio.jpg",
+        title: "Parametric CAD & Mach 0.1–5.0 Supersonic CFD Studio",
+        desc: "Design custom rockets ground-up with Text-to-CAD, OpenVSP, FreeCAD, Blender, and Stanford SU2 hot-reloaded straight into flight simulation."
+      }
+    ];
+
+    let curSlide = 0;
+    const setSlide = (idx) => {
+      curSlide = idx % slides.length;
+      const s = slides[curSlide];
+      document.getElementById("heroPreviewImg").src = s.img;
+      document.getElementById("heroPreviewTitle").textContent = s.title;
+      document.getElementById("heroPreviewDesc").textContent = s.desc;
+      document.getElementById("heroBg").style.backgroundImage =
+        `linear-gradient(90deg, rgba(4, 8, 18, 0.94) 0%, rgba(4, 8, 18, 0.72) 48%, rgba(4, 8, 18, 0.28) 100%), ` +
+        `linear-gradient(180deg, rgba(4, 8, 18, 0.35) 0%, rgba(4, 8, 18, 0.96) 100%), url("${s.img}")`;
+      document.querySelectorAll(".thumb-btn").forEach((b, i) => b.classList.toggle("active", i === curSlide));
+    };
+
+    document.querySelectorAll(".thumb-btn").forEach((b) => {
+      b.addEventListener("click", () => setSlide(Number(b.dataset.idx)));
+    });
+    setInterval(() => setSlide(curSlide + 1), 6500);
+
+    // Lightbox for gallery cards
+    const lb = document.getElementById("lightbox");
+    document.querySelectorAll(".gal-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.getElementById("lbImg").src = card.dataset.full;
+        document.getElementById("lbCap").textContent = card.dataset.cap;
+        lb.classList.add("open");
+      });
+    });
+    document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+  </script>
+</body>
+</html>
